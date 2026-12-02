@@ -174,18 +174,17 @@ module ActiveRecordCleanDbStructure
     private
 
     # Cleanup of schema_migrations values to prevent merge conflicts:
-    # - sorts all values chronological
+    # - sorts all values by their reversed digits, so that new values end up on scattered lines
+    # - removes duplicate values
     # - places the comma's in front of each value (except for the first)
     # - places the semicolon on a separate last line
     def schema_migrations_cleanup
-      # Read all schema_migrations values from the dump.
-      values = dump.scan(/^(\(\'\d{14}\'\))[,;]\n/).flatten.sort
+      dump.sub!(/(?<=INSERT INTO "schema_migrations" \(version\) VALUES).+;\n*/m) do |block|
+        # Matches both the Rails format and an already cleaned dump.
+        values = block.scan(/\('\d{14}'\)/).uniq.sort_by(&:reverse)
 
-      # Replace the schema_migrations values.
-      dump.sub!(
-        /(?<=INSERT INTO "schema_migrations" \(version\) VALUES).+;\n*/m,
         "\n #{values.join("\n,")}\n;\n\n"
-      )
+      end
     end
   end
 end
