@@ -77,7 +77,7 @@ Rails.application.configure do
 end
 ```
 
-When it is enabled the values are ordered chronological and the semicolon is placed on a separate line:
+When it is enabled the values are ordered by their reversed digits, duplicates are removed and the semicolon is placed on a separate line. Ordering by reversed digits puts new values on scattered lines, so two branches that each add a migration rarely conflict:
 
 ```sql
 INSERT INTO "schema_migrations" (version) VALUES

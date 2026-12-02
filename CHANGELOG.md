@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-* ...
+* "order_schema_migrations_values" orders values by their reversed digits, removes duplicates and accepts an already cleaned dump
 
 ## 0.4.0    2019-08-27
 
